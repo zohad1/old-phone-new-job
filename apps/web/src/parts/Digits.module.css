@@ -1,0 +1,12 @@
+.digits {
+  display: block;
+  height: 100%;
+}
+
+.digits path {
+  fill: var(--lcd-off);
+}
+
+.digits path[data-on] {
+  fill: var(--ink);
+}

@@ -41,6 +41,15 @@ describe('PowerFinder', () => {
     expect(found[0]?.at).toBeCloseTo(607_500, -1);
   });
 
+  it('is right about something that starts just after the phone', () => {
+    const all = flashes([
+      [300, 9],
+      [2100, 60],
+      [300, 90],
+    ]);
+    expect(Math.round((steps(all).found[0]?.watts ?? 0) / 100)).toBe(18);
+  });
+
   it('is not fooled by a flash that was missed', () => {
     const all = flashes([[1000, 600]]);
     expect(steps(all.filter((_, i) => i % 40 !== 20)).found).toHaveLength(0);

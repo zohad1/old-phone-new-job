@@ -1,0 +1,32 @@
+.list {
+  display: grid;
+  gap: 20px;
+}
+
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  justify-content: space-between;
+  font-size: 1.1rem;
+}
+
+.bar {
+  height: 18px;
+  margin-block: 6px 4px;
+  background: var(--raised);
+}
+
+.bar div {
+  height: 100%;
+  background: var(--ink);
+}
+
+.bar[data-small] div {
+  background: repeating-linear-gradient(115deg, var(--ink) 0 3px, var(--groove) 3px 8px);
+}
+
+.list p {
+  font-size: 0.95rem;
+  color: var(--soft);
+}

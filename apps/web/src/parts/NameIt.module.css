@@ -1,0 +1,37 @@
+.form {
+  display: grid;
+  gap: 8px;
+}
+
+.ideas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ideas button {
+  min-height: 46px;
+  padding: 4px 16px;
+  font-weight: 500;
+  background: var(--raised);
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+}
+
+.ideas button:hover {
+  color: #fff;
+  background: var(--ink);
+}
+
+.form label {
+  font-size: 0.95rem;
+}
+
+.own {
+  display: flex;
+  gap: 8px;
+}
+
+.own button {
+  flex: none;
+}
