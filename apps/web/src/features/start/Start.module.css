@@ -1,0 +1,102 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding-block: 32px 56px;
+}
+
+.hero h1 {
+  font-size: clamp(2.7rem, 6vw, 4.4rem);
+  line-height: 0.98;
+}
+
+.lead {
+  max-width: 34ch;
+  margin-top: 20px;
+  font-size: 1.2rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.meter {
+  padding: 22px;
+  background: var(--raised);
+  border: 2px solid var(--groove);
+  border-radius: 16px;
+}
+
+.plate {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  justify-content: space-between;
+  padding-top: 14px;
+  font-family: var(--print);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.tells,
+.needs {
+  display: grid;
+  grid-template-columns: 1fr 2.4fr;
+  gap: 24px 48px;
+  padding-block: 40px;
+  border-top: 2px solid var(--ink);
+}
+
+.tells ul {
+  display: grid;
+  gap: 18px;
+}
+
+.tells li {
+  max-width: 60ch;
+  font-size: 1.1rem;
+}
+
+.needs dl {
+  display: grid;
+  gap: 18px;
+}
+
+.needs dt {
+  font-weight: 700;
+}
+
+.needs dd {
+  max-width: 60ch;
+  color: var(--soft);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 40px;
+  justify-content: space-between;
+  padding-top: 24px;
+  border-top: 2px solid var(--ink);
+}
+
+.footer p {
+  max-width: 56ch;
+}
+
+@media (max-width: 820px) {
+  .hero,
+  .tells,
+  .needs {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    gap: 32px;
+    padding-block: 12px 40px;
+  }
+}

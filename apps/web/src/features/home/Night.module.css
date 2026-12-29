@@ -1,0 +1,31 @@
+.night {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  background: #000;
+  border: 0;
+}
+
+.night button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  text-align: left;
+  background: #000;
+  border: 0;
+}
+
+.night span {
+  display: inline-grid;
+  font-family: var(--print);
+  font-size: 2.6rem;
+  font-weight: 600;
+  color: #7d8a73;
+}
+
+.night small {
+  font-size: 1rem;
+}

@@ -1,0 +1,47 @@
+.title {
+  padding-bottom: 28px;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+}
+
+.stack {
+  display: grid;
+  gap: 18px;
+}
+
+.stack > p {
+  max-width: 60ch;
+}
+
+.appliances {
+  display: grid;
+  gap: 20px;
+}
+
+.appliances li {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr auto;
+  gap: 12px 24px;
+  align-items: end;
+}
+
+.appliances label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.95rem;
+}
+
+.code {
+  width: 200px;
+  image-rendering: pixelated;
+}
+
+.channel {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 620px) {
+  .appliances li {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+}
