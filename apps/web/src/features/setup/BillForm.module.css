@@ -1,0 +1,27 @@
+.form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px 24px;
+  align-items: start;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+}
+
+.field label {
+  font-weight: 700;
+}
+
+.field small {
+  font-size: 0.9rem;
+  color: var(--soft);
+}
+
+.check {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  align-self: center;
+}
