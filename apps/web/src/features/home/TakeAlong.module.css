@@ -1,0 +1,14 @@
+.take {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.take p {
+  max-width: 52ch;
+}
+
+.take img {
+  width: min(100%, 340px);
+  image-rendering: pixelated;
+}

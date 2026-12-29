@@ -1,0 +1,10 @@
+.list {
+  display: grid;
+  gap: 32px;
+}
+
+.list li {
+  display: grid;
+  gap: 10px;
+  max-width: 560px;
+}
