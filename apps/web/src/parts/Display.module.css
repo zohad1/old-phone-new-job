@@ -1,0 +1,60 @@
+.display {
+  display: grid;
+  gap: 10px;
+  padding: 16px 20px 14px;
+  background: var(--lcd);
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+}
+
+.label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-family: var(--print);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.light {
+  width: 14px;
+  height: 14px;
+  background: #6d1208;
+  border-radius: 50%;
+  animation: blink 260ms ease-out;
+}
+
+.number {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  height: clamp(64px, 15vw, 104px);
+}
+
+.unit {
+  font-family: var(--print);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 0.9;
+}
+
+.words {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.line {
+  min-height: 1.5em;
+  font-weight: 500;
+}
+
+@keyframes blink {
+  0%,
+  40% {
+    background: var(--led);
+    box-shadow: 0 0 14px 5px rgb(242 35 15 / 60%);
+  }
+}

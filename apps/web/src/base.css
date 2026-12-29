@@ -1,0 +1,168 @@
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/700.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+
+/* The front of an electricity meter: grey plastic, black print, a green-grey display, a red light. */
+:root {
+  --case: #dfe2dd;
+  --raised: #eef0ec;
+  --groove: #b3b8b0;
+  --ink: #1c211a;
+  --soft: #4c5449;
+  --lcd: #a9b99a;
+  --lcd-off: #9dad8e;
+  --red: #b81a0a;
+  --led: #f2230f;
+  --print: "Barlow Condensed", "Arial Narrow", sans-serif;
+  color-scheme: light;
+  font:
+    18px / 1.5 Barlow,
+    "Segoe UI",
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--case);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset {
+  padding: 0;
+  margin: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+fieldset {
+  border: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--print);
+  font-weight: 700;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: 1.75rem;
+}
+
+h3 {
+  font-size: 1.3rem;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+input:not([type="checkbox"]) {
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 12px;
+  background: #fff;
+  border: 2px solid var(--soft);
+  border-radius: 4px;
+}
+
+input[type="checkbox"] {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  accent-color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 8px 24px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+
+.button:hover {
+  background: #343b31;
+}
+
+.button[data-plain] {
+  color: var(--ink);
+  background: transparent;
+}
+
+.button[data-plain]:hover {
+  background: var(--raised);
+}
+
+.button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.quiet {
+  min-height: 44px;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  background: none;
+  border: 0;
+}
+
+.soft {
+  color: var(--soft);
+}
+
+.page {
+  width: min(100% - 40px, 1080px);
+  padding-block: 28px 72px;
+  margin-inline: auto;
+}
+
+@media (max-width: 560px) {
+  :root {
+    font-size: 17px;
+  }
+}

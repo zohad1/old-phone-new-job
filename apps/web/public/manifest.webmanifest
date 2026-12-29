@@ -1,0 +1,10 @@
+{
+  "name": "Old Phone, New Job",
+  "short_name": "Old Phone",
+  "description": "An old phone watches the light on your electricity meter.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#dfe2dd",
+  "theme_color": "#dfe2dd",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
