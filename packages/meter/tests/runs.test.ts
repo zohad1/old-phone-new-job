@@ -77,7 +77,7 @@ describe('names', () => {
   it('groups runs that look alike, the hungriest first', () => {
     const groups = group([run(1800, 3), run(750, 20), run(1810, 4), run(760, 15)]);
     expect(groups.map((one) => one.length)).toEqual([2, 2]);
-    expect(groups[0]?.[0]?.watts).toBe(750);
+    expect(groups[0]?.map((one) => one.watts).sort()).toEqual([750, 760]);
   });
 
   it('suggests names that make sense', () => {

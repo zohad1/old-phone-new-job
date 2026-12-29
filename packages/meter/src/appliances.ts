@@ -7,6 +7,8 @@ export interface Appliance {
   watts: number;
   /** How long it is usually on, in seconds. */
   seconds: number;
+  /** Warn when it is on for this many minutes. */
+  alarm?: number;
 }
 
 /** What is common in homes. Only used to suggest a name, never to give one. */
@@ -62,16 +64,30 @@ export function learn(id: string, name: string, runs: readonly Run[]): Appliance
   };
 }
 
-/** Runs of about the same power belong together, so they need only one name. */
-export function group(runs: readonly Run[]): Run[][] {
+/** Puts neighbours together, as long as the next number is not more than this much bigger. */
+function chain(runs: readonly Run[], size: (run: Run) => number, step: (before: number) => number) {
   const groups: Run[][] = [];
-  for (const run of [...runs].sort((a, b) => a.watts - b.watts)) {
+  for (const run of [...runs].sort((a, b) => size(a) - size(b))) {
     const last = groups.at(-1);
     const before = last?.at(-1);
-    if (last && before && run.watts - before.watts < 0.04 * before.watts + 8) last.push(run);
+    if (last && before && size(run) - size(before) < step(size(before))) last.push(run);
     else groups.push([run]);
   }
-  return groups.sort((a, b) => units(b) - units(a));
+  return groups;
+}
+
+/**
+ * Runs that look alike belong together, so they need only one name. A kettle and an air conditioner
+ * can need the same power, but one is on for minutes and the other for an hour.
+ */
+export function group(runs: readonly Run[]): Run[][] {
+  return chain(
+    runs,
+    (run) => run.watts,
+    (watts) => 0.04 * watts + 8,
+  )
+    .flatMap((alike) => chain(alike, seconds, (before) => 1.5 * before + 30))
+    .sort((a, b) => units(b) - units(a));
 }
 
 /** Names worth suggesting for these runs, the likeliest first. */
@@ -81,6 +97,10 @@ export function suggest(runs: readonly Run[]): string[] {
     .sort((a, b) => Math.abs(Math.log(usual / a.seconds)) - Math.abs(Math.log(usual / b.seconds)))
     .map((one) => one.name);
 }
+
+/** How long such a thing is usually on, for something that is named while it is still running. */
+export const usualSeconds = (name: string) =>
+  COMMON.find((one) => one.name.toLowerCase() === name.trim().toLowerCase())?.seconds ?? 900;
 
 /** Units (kWh) that these runs have used. */
 export const units = (runs: readonly Run[]) =>
