@@ -38,12 +38,14 @@ export class PowerFinder {
     this.#power.push(wattsFor(at - last, this.flashesPerUnit));
     this.#times.push(at);
     if (this.#power.length < 6) return null;
+    const first = this.#power.length === 6;
     if (this.#power.length > 6) {
       this.#power.shift();
       this.#times.shift();
     }
 
-    const before = median(this.#power.slice(0, 3));
+    // Right after the start there are no earlier gaps to compare with, so the oldest one decides.
+    const before = first ? (this.#power[0] as number) : median(this.#power.slice(0, 3));
     const after = median(this.#power.slice(3));
     const watts = after - before;
     const enough = Math.max(SMALLEST_WATTS, SMALLEST_SHARE * Math.max(before, after));
