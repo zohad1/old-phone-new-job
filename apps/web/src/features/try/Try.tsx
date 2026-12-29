@@ -10,7 +10,7 @@ import {
 } from '@old-phone/meter';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { duration, watts as inWatts } from '../../lib/format.ts';
-import { eachPicture, spotReader } from '../../lib/frames.ts';
+import { spotReader } from '../../lib/frames.ts';
 import { Display } from '../../parts/Display.tsx';
 import { NameIt } from '../../parts/NameIt.tsx';
 import { BASE, drawMeter, LIGHT, PER_UNIT } from './meter.ts';
@@ -45,12 +45,13 @@ export function Try() {
   useEffect(() => {
     const picture = canvas.current;
     if (!picture) return;
-    const stopDrawing = drawMeter(picture, load.current);
     const watcher = new Watcher(PER_UNIT);
     const read = spotReader();
     let flash: number | null = null;
-    const show = () => setSeen({ watts: watcher.watts(Date.now()), flash, on: [...watcher.on] });
-    const stop = eachPicture(picture, (at) => {
+    let clock = Date.now();
+    const show = () => setSeen({ watts: watcher.watts(clock), flash, on: [...watcher.on] });
+    const stop = drawMeter(picture, load.current, (at) => {
+      clock = at;
       const news = watcher.look(at, read(picture, LIGHT));
       const { run } = news;
       if (run) setRuns((before) => [run, ...before]);
@@ -61,7 +62,6 @@ export function Try() {
     });
     const timer = setInterval(show, 500);
     return () => {
-      stopDrawing();
       stop();
       clearInterval(timer);
     };
