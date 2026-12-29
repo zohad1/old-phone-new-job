@@ -1,6 +1,6 @@
 {
   "name": "old-phone-new-job",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "An old phone watches the light on your electricity meter and tells you what is eating the bill.",
   "license": "MIT",
