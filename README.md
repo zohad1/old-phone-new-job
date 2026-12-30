@@ -5,6 +5,8 @@
 [![CI](https://github.com/zohad1/old-phone-new-job/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zohad1/old-phone-new-job/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-1c211a)](LICENSE)
 
+**Try it: [old-phone-new-job.vercel.app](https://old-phone-new-job.vercel.app)**
+
 ![Switches of a pretend home are pressed. Next to it, the phone notices a kettle and asks what the other thing is](docs/images/demo.webp)
 
 ## Why
