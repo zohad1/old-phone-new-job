@@ -72,6 +72,10 @@ Phones only allow the camera on https pages, so use the pretend meter on your co
 | `npm run measure` | Lets 12 homes run, and prints what was found |
 | `npm run build && npm run test:e2e` | Tests the app in Chrome, with a film of a meter as the camera |
 
+## Deploy
+
+One project on Vercel in the free plan, with `vercel.json` as it is. It has only files: no server, no keys, no database. Phones only open the camera on a page with `https`, which Vercel gives to every project.
+
 ## Licence
 
 [MIT](LICENSE)
